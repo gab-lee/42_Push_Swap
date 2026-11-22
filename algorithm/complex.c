@@ -6,7 +6,7 @@
 /*   By: gabrlee <gabrlee@student.42singapore.sg    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 15:36:21 by gabrlee           #+#    #+#             */
-/*   Updated: 2026/11/09 09:50:02 by gabrlee          ###   ########.fr       */
+/*   Updated: 2026/11/22 10:10:02 by gabrlee          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,18 +15,26 @@
 static int	solve_complex(t_stack **stack_a, t_lst_op **lst_op, int bit_index);
 static int	mv_zero_atob(t_stack **stack_a, t_stack **stack_b, t_lst_op **lst_op, int bit_index);
 static int	mv_zero_btoa(t_stack **stack_a, t_stack **stack_b, t_lst_op **lst_op);
+static int	get_bit_loop(t_stack **stack_a);
 
 int	complex(t_stack **stack_a, t_lst_op **lst_op)
 {
-	int	i;
-	int	bit_len;
+	t_stack	*ranks;
+	int		i;
+	int		bit_len;
+	int		res;
 
+	ranks = rank_stack(*stack_a);
+	if (!ranks && *stack_a)
+		return (-1);
 	i = -1;
-	bit_len = get_bit_loop(stack_a);
-	while (++i, i < bit_len)
-		if (solve_complex(stack_a, lst_op, i) == -1)
-			return (-1);		
-	return (0);
+	res = 0;
+	bit_len = get_bit_loop(&ranks);
+	while (res != -1 && ++i < bit_len)
+		res = solve_complex(&ranks, lst_op, i);
+	sort_stack_a(stack_a, lst_op);
+	ft_lstclear(&ranks, del);
+	return (res);
 }
 
 static int	get_bit_loop(t_stack **stack_a)
@@ -38,7 +46,7 @@ static int	get_bit_loop(t_stack **stack_a)
 	bit_len = 0;
 	while (cur)
 	{
-		if ((int)(cur->content) >> bit_len != 0)
+		if ((int)(long)cur->content >> bit_len != 0)
 		{
 			bit_len++;
 			continue ;
@@ -69,13 +77,13 @@ static int	solve_complex(t_stack **stack_a, t_lst_op **lst_op, int bit_index)
 static int	mv_zero_atob(t_stack **stack_a, t_stack **stack_b, t_lst_op **lst_op, int bit_index)
 {
 	int				i;
-	unsigned int	stack_len;
+	int				stack_len;
 
 	stack_len = ft_lstsize(*stack_a);
 	i = -1;
 	while (++i, i < stack_len)
 	{
-		if ((((int)(*stack_a)->content) >> bit_index & 1) == 1)
+		if ((((int)(long)(*stack_a)->content) >> bit_index & 1) == 1)
 		{
 			if (call_op("ra", stack_a, stack_b, lst_op) == -1)
 				return (-1);
@@ -86,7 +94,8 @@ static int	mv_zero_atob(t_stack **stack_a, t_stack **stack_b, t_lst_op **lst_op,
 	}
 	return (0);
 }
-static int mv_zero_btoa(t_stack **stack_a, t_stack **stack_b, t_lst_op **lst_op)
+
+static int	mv_zero_btoa(t_stack **stack_a, t_stack **stack_b, t_lst_op **lst_op)
 {
 	int	i;
 	int	stack_len;

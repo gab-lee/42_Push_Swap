@@ -10,6 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "push_swap.h"
+
 double	compute_disorder(t_stack **stack_a)
 {
 	t_stack	*i;	

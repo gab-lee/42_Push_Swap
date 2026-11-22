@@ -16,7 +16,7 @@ typedef struct s_input{
 }	t_input;
 
 typedef	struct s_bench{
-	int		disorder;
+	double	disorder;
 	char	*strategy;
 	int		total_ops;
 	int		sa;
@@ -33,16 +33,19 @@ typedef	struct s_bench{
 }	t_bench;
 
 /* Ops */
+int		do_op(char *op, t_stack **stack_a, t_stack **stack_b);
 int		swap(t_stack **stack_a, t_stack **stack_b);
 int		push(t_stack **stack_a, t_stack **stack_b);
 int		rotate(t_stack **stack_a, t_stack **stack_b);
 int		r_rotate(t_stack **stack_a, t_stack **stack_b);
 
 /* Algorithms */
-void	simple(t_stack **stack_a, t_stack **stack_b, t_lst_op **lst_op);
+int		simple(t_stack **stack_a, t_lst_op **lst_op);
 int		medium(t_stack **stack_a, t_lst_op **ops);
 int		complex(t_stack **stack_a, t_lst_op **lst_op);
 int		adaptive(t_stack **stack_a, t_lst_op **lst_op);
+t_stack	*rank_stack(t_stack *stack_a);
+int		sort_stack_a(t_stack **stack_a, t_lst_op **lst_op);
 
 /* Utility */
 int		handle_error(void);
@@ -54,6 +57,7 @@ int		call_strategy(char *strategy, t_stack **stack_a,
 			t_lst_op **lst_op);
 int		benchmark(t_bench *bench, t_lst_op *lst_op);
 double	compute_disorder(t_stack **stack_a);
+void	print_ops(t_lst_op *lst_op);
 void	del(void *content);
 
 #endif

@@ -51,24 +51,28 @@ static void	sort_three(t_stack **stack_a, t_stack **stack_b, t_lst_op **lst_op)
 	int	mid;
 	int	btm;
 
-	top = (int)(long)*stack_a->content;
-	mid = (int)(long)*stack_a->next->content;
-	btm = (int)(long)*stack_a->next->next->content;
+	top = (int)(long)(*stack_a)->content;
+	mid = (int)(long)(*stack_a)->next->content;
+	btm = (int)(long)(*stack_a)->next->next->content;
 	if (top > mid && top > btm)
 		call_op("ra", stack_a, stack_b, lst_op);
 	else if (mid > top && mid > btm)
 		call_op("rra", stack_a, stack_b, lst_op);
-	if (*(int *)stack_a->content > *(int *)stack_a->next->content)
+	if ((int)(long)(*stack_a)->content > (int)(long)(*stack_a)->next->content)
 		call_op("sa", stack_a, stack_b, lst_op);
 }
 
-void	simple(t_stack **stack_a, t_stack **stack_b, t_lst_op **lst_op)
+int	simple(t_stack **stack_a, t_lst_op **lst_op)
 {
-	int	size;
-	int	min_idx;
+	t_stack	*stack_b_;
+	t_stack	**stack_b;
+	int		size;
+	int		min_idx;
 
+	stack_b_ = NULL;
+	stack_b = &stack_b_;
 	if (chk_sorted(*stack_a))
-		return ;
+		return (0);
 	while (ft_lstsize(*stack_a) > 3)
 	{
 		size = ft_lstsize(*stack_a);
@@ -88,4 +92,5 @@ void	simple(t_stack **stack_a, t_stack **stack_b, t_lst_op **lst_op)
 		call_op("sa", stack_a, stack_b, lst_op);
 	while (*stack_b)
 		call_op("pa", stack_a, stack_b, lst_op);
+	return (0);
 }

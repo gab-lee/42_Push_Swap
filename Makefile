@@ -16,6 +16,7 @@ SRCS		= push_swap.c \
 			  algorithm/adaptive.c \
 			  algorithm/benchmark.c \
 			  algorithm/complex.c \
+			  algorithm/complex_helper.c \
 			  algorithm/disorder_metric.c \
 			  algorithm/medium.c \
 			  algorithm/simple.c \
@@ -25,7 +26,8 @@ SRCS		= push_swap.c \
 			  utility/create_stack.c \
 			  utility/del.c \
 			  utility/handle_error.c \
-			  utility/parse_input.c
+			  utility/parse_input.c \
+			  utility/print_ops.c
 
 OBJS		= $(SRCS:.c=.o)
 

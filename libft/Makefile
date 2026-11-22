@@ -1,5 +1,5 @@
 NAME = libft.a
-PF_DIR = ../ft_printf
+PF_DIR = ft_printf
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -I. -I$(PF_DIR)
 AR = ar rcs

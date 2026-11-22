@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   reverse_rotate.c                                   :+:      :+:    :+:   */
+/*   r_rotate.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: gabrlee <gabrlee@student.42.fr>            +#+  +:+       +#+        */
+/*   By: gabrlee <gabrlee@student.42singapore.sg    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 11:14:51 by gabrlee           #+#    #+#             */
-/*   Updated: 2026/10/31 11:24:03 by gabrlee          ###   ########.fr       */
+/*   Updated: 2026/11/22 09:12:02 by gabrlee          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@ int	r_rotate(t_stack **stack_a, t_stack **stack_b)
 	(void)stack_b;
 	if (!*stack_a || !(*stack_a)->next)
 		return (0);
+	prev = *stack_a;
 	while (prev->next->next)
 		prev = (prev)->next;
 	last = prev->next;

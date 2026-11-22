@@ -6,7 +6,7 @@
 /*   By: gabrlee <gabrlee@student.42singapore.sg    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 16:08:29 by gabrlee           #+#    #+#             */
-/*   Updated: 2026/11/07 12:14:38 by gabrlee          ###   ########.fr       */
+/*   Updated: 2026/11/22 09:32:25 by gabrlee          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,6 @@
 
 int	handle_error(void)
 {
-	write(2, "ERROR\n", 6);
+	write(2, "Error\n", 6);
 	return (-1);
 }
