@@ -54,6 +54,8 @@ PF_LIB = $(PF_DIR)/libftprintf.a
 
 all: $(NAME)
 
+bonus: $(NAME)
+
 $(NAME): $(OBJS) $(PF_LIB)
 	$(RM) $(NAME)
 	$(AR) $(NAME) $(OBJS)
@@ -81,4 +83,4 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re FORCE
+.PHONY: all bonus clean fclean re FORCE
