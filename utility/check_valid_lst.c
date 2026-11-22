@@ -12,20 +12,18 @@
 
 #include "push_swap.h"
 
-int	check_valid_lst(int *lst_a)
+int	check_valid_lst(int *lst, int size)
 {
-	int		i;
-	int		j;
+	int	i;
+	int	j;
 
 	i = -1;
-	while (++i, lst_a[i])
+	while (++i < size)
 	{
-		if (!ft_isdigit(lst_a[i]))
-			return (-1);
 		j = i;
-		while (++j, lst_a[j])
+		while (++j < size)
 		{
-			if (lst_a[i] == lst_a[j])
+			if (lst[i] == lst[j])
 				return (-1);
 		}
 	}

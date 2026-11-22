@@ -12,15 +12,28 @@
 
 #include "push_swap.h"
 
-t_stack	*create_stack(int *lst_a)
+t_stack	*create_stack(int *lst, int size)
 {
 	int		i;
+	t_stack	*head;
 	t_stack	*cur;
-	t_stack	*next;
+	t_stack	*node;
 
-	i = 0;
-	cur = ft_lstnew(lst_a[0]);
-	while (++i, lst_a[i])
-		cur->next = ft_lstnew(lst_a[i]);
-	cur->next = NULL;
+	head = NULL;
+	i = -1;
+	while (++i < size)
+	{
+		node = ft_lstnew((void *)(long)lst[i]);
+		if (!node)
+		{
+			ft_lstclear(&head, del);
+			return (NULL);
+		}
+		if (!head)
+			head = node;
+		else
+			cur->next = node;
+		cur = node;
+	}
+	return (head);
 }

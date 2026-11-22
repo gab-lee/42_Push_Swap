@@ -25,7 +25,8 @@ SRCS		= push_swap.c \
 			  utility/clear_stack.c \
 			  utility/create_stack.c \
 			  utility/del.c \
-			  utility/handle_error.c
+			  utility/handle_error.c \
+			  utility/parse_input.c
 
 OBJS		= $(SRCS:.c=.o)
 

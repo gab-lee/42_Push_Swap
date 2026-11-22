@@ -3,10 +3,18 @@
 
 # include <unistd.h>
 # include <stdlib.h>
+# include <limits.h>
 # include "libft.h"
 
 typedef t_list	t_stack;
 typedef t_list	t_lst_op;
+typedef struct s_input{
+	int		*lst;
+	int		size;
+	char	*strat;
+	int		bench;
+}	t_input;
+
 typedef	struct s_bench{
 	int		disorder;
 	char	*strategy;
@@ -39,8 +47,9 @@ int		adaptive(t_stack **stack_a, t_lst_op **lst_op);
 /* Utility */
 int		el_compare(t_stack *a, t_stack *b);
 int		handle_error(void);
-int		check_valid_lst(int *lst_a);
-t_stack	*create_stack(int *lst_a);
+int		get_lst_and_strat(char **argv, t_input *in);
+int		check_valid_lst(int *lst, int size);
+t_stack	*create_stack(int *lst, int size);
 int		call_op(char *op, t_stack **stack_a, t_stack **stack_b, t_lst_op **lst_op);
 int		call_strategy(char *strategy, t_stack **stack_a,
 			t_lst_op **lst_op);
