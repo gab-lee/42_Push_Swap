@@ -1,6 +1,7 @@
 NAME = libft.a
+PF_DIR = ../ft_printf
 CC = cc
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror -I. -I$(PF_DIR)
 AR = ar rcs
 RM = rm -f
 
@@ -48,7 +49,24 @@ ft_lstclear.c \
 ft_lstiter.c \
 ft_lstmap.c
 
-OBJS = $(SRCS:.c=.o)
+PF_SRCS = $(PF_DIR)/ft_printf.c \
+$(PF_DIR)/handles/handle_c.c \
+$(PF_DIR)/handles/handle_d_or_i.c \
+$(PF_DIR)/handles/handle_p.c \
+$(PF_DIR)/handles/handle_percent.c \
+$(PF_DIR)/handles/handle_s.c \
+$(PF_DIR)/handles/handle_u.c \
+$(PF_DIR)/handles/handle_upper_x.c \
+$(PF_DIR)/handles/handle_x.c \
+$(PF_DIR)/handles/get_hexadecimal.c \
+$(PF_DIR)/parse/call_handle.c \
+$(PF_DIR)/parse/call_mandatory.c \
+$(PF_DIR)/utility/put_and_count.c \
+$(PF_DIR)/utility/safe_call.c \
+$(PF_DIR)/utility/ft_strcat_char.c \
+$(PF_DIR)/utility/str_shrink.c
+
+OBJS = $(SRCS:.c=.o) $(PF_SRCS:.c=.o)
 
 all: $(NAME)
 

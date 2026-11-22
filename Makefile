@@ -14,6 +14,7 @@ SRCS		= push_swap.c \
 			  operations/rotate.c \
 			  operations/swap.c \
 			  algorithm/adaptive.c \
+			  algorithm/benchmark.c \
 			  algorithm/complex.c \
 			  algorithm/disorder_metric.c \
 			  algorithm/medium.c \
@@ -21,8 +22,6 @@ SRCS		= push_swap.c \
 			  utility/call_strategy.c \
 			  utility/check_valid_lst.c \
 			  utility/check_valid_strategy.c \
-			  utility/clear_lst_op.c \
-			  utility/clear_stack.c \
 			  utility/create_stack.c \
 			  utility/del.c \
 			  utility/handle_error.c \
@@ -35,8 +34,10 @@ all: $(NAME)
 $(NAME): $(LIBFT) $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -o $(NAME)
 
-$(LIBFT):
+$(LIBFT): FORCE
 	$(MAKE) -C $(LIBFT_DIR)
+
+FORCE:
 
 %.o: %.c push_swap.h
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
@@ -51,4 +52,4 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re FORCE
