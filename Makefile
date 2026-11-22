@@ -7,6 +7,8 @@ INCLUDES	= -I. -Ilibft
 LIBFT_DIR	= libft
 LIBFT		= $(LIBFT_DIR)/libft.a
 
+BONUS		= Checker
+
 SRCS		= push_swap.c \
 			  operations/call_op.c \
 			  operations/push.c \
@@ -31,15 +33,24 @@ SRCS		= push_swap.c \
 
 OBJS		= $(SRCS:.c=.o)
 
-all: $(NAME)
+BONUS_SRCS	= checker_bonus.c
 
-$(NAME): $(LIBFT) $(OBJS)
+BONUS_OBJS	= $(BONUS_SRCS:.c=.o)
+
+SHARED_OBJS	= $(filter-out push_swap.o, $(OBJS))
+
+all: $(NAME) $(BONUS)
+
+bonus: $(NAME) $(BONUS)
+
+$(NAME): $(LIBFT) $(OBJS) 
 	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -o $(NAME)
 
-$(LIBFT): FORCE
-	$(MAKE) -C $(LIBFT_DIR)
+$(BONUS): $(LIBFT) $(SHARED_OBJS) $(BONUS_OBJS)
+	$(CC) $(CFLAGS) $(SHARED_OBJS) $(BONUS_OBJS) $(LIBFT) -o $(BONUS)
 
-FORCE:
+$(LIBFT):
+	$(MAKE) -C $(LIBFT_DIR)
 
 %.o: %.c push_swap.h
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
