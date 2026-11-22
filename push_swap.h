@@ -16,7 +16,7 @@ typedef struct s_input{
 }	t_input;
 
 typedef	struct s_bench{
-	double	disorder;
+	int		disorder;
 	char	*strategy;
 	int		total_ops;
 	int		sa;

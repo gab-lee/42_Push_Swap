@@ -1,8 +1,7 @@
 NAME = libftprintf.a
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -I. -Ilibft
+CFLAGS = -Wall -Wextra -Werror -I. -I..
 AR = ar rcs
-LIBFT = libft/libft.a
 RM = rm -f
 COMMON_SRCS = handles/handle_c.c \
 	handles/handle_d_or_i.c \
@@ -44,39 +43,28 @@ all: $(NAME)
 
 $(NAME): .mandatory
 
-# always ask libft's own Makefile; libft.a only changes (and triggers a
-# relink here) when one of its sources actually changed.
-$(LIBFT): FORCE
-	@$(MAKE) -C libft
-
-FORCE:
-
 # mandatory and bonus both produce libftprintf.a (each with its own ft_printf),
 # so each target rebuilds the archive from scratch and invalidates the other one.
-# libft.a is the base of the archive so users only need to link -lftprintf.
-.mandatory: $(LIBFT) $(OBJS)
+# libft's own Makefile builds this archive and merges it into libft.a.
+.mandatory: $(OBJS)
 	$(RM) $(NAME) .bonus
-	cp $(LIBFT) $(NAME)
 	$(AR) $(NAME) $(OBJS)
 	@touch .mandatory
 
 bonus: .bonus
 
-.bonus: $(LIBFT) $(BONUS_OBJS)
+.bonus: $(BONUS_OBJS)
 	$(RM) $(NAME) .mandatory
-	cp $(LIBFT) $(NAME)
 	$(AR) $(NAME) $(BONUS_OBJS)
 	@touch .bonus
 
-%.o: %.c ft_printf.h ft_printf_bonus.h libft/libft.h
+%.o: %.c ft_printf.h ft_printf_bonus.h ../libft.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	$(MAKE) -C libft clean
 	$(RM) $(OBJS) $(BONUS_OBJS) .mandatory .bonus
 
 fclean: clean
-	$(MAKE) -C libft fclean
 	$(RM) $(NAME)
 
 re: fclean

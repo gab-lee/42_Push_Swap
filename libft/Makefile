@@ -49,39 +49,36 @@ ft_lstclear.c \
 ft_lstiter.c \
 ft_lstmap.c
 
-PF_SRCS = $(PF_DIR)/ft_printf.c \
-$(PF_DIR)/handles/handle_c.c \
-$(PF_DIR)/handles/handle_d_or_i.c \
-$(PF_DIR)/handles/handle_p.c \
-$(PF_DIR)/handles/handle_percent.c \
-$(PF_DIR)/handles/handle_s.c \
-$(PF_DIR)/handles/handle_u.c \
-$(PF_DIR)/handles/handle_upper_x.c \
-$(PF_DIR)/handles/handle_x.c \
-$(PF_DIR)/handles/get_hexadecimal.c \
-$(PF_DIR)/parse/call_handle.c \
-$(PF_DIR)/parse/call_mandatory.c \
-$(PF_DIR)/utility/put_and_count.c \
-$(PF_DIR)/utility/safe_call.c \
-$(PF_DIR)/utility/ft_strcat_char.c \
-$(PF_DIR)/utility/str_shrink.c
-
-OBJS = $(SRCS:.c=.o) $(PF_SRCS:.c=.o)
+OBJS = $(SRCS:.c=.o)
+PF_LIB = $(PF_DIR)/libftprintf.a
 
 all: $(NAME)
 
-$(NAME): $(OBJS)
+$(NAME): $(OBJS) $(PF_LIB)
+	$(RM) $(NAME)
 	$(AR) $(NAME) $(OBJS)
+	mkdir -p .pf_tmp
+	cd .pf_tmp && ar x ../$(PF_LIB) && $(AR) ../$(NAME) *.o
+	rm -rf .pf_tmp
+
+# always ask ft_printf's own Makefile; the archive only changes (and triggers
+# a relink here) when one of its sources actually changed.
+$(PF_LIB): FORCE
+	@$(MAKE) -C $(PF_DIR)
+
+FORCE:
 
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
+	$(MAKE) -C $(PF_DIR) clean
 	$(RM) $(OBJS)
 
 fclean: clean
+	$(MAKE) -C $(PF_DIR) fclean
 	$(RM) $(NAME)
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re FORCE
