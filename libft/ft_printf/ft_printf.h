@@ -16,7 +16,7 @@
 # include <stdarg.h>
 # include <unistd.h>
 # include <stdlib.h>
-# include "libft.h"
+# include "libft/libft.h"
 
 # define CONVERSIONS "cspdiuxX%"
 # define HEXADECIMAL "0123456789abcdef"
@@ -24,19 +24,13 @@
 
 //types
 typedef char	*(*t_handler)(va_list *args);
-typedef struct s_out
-{
-	int	fd;
-	int	bytes;
-}	t_out;
 
 int			ft_printf(const char *str, ...);
-int			ft_dprintf(int fd, const char *str, ...);
-void		put_char(char c, t_out *out);
-void		put_str(char *s, int len, t_out *out);
+void		put_char(char c, int *bytes_written);
+void		put_str(char *s, int len, int *bytes_written);
 
 //calls
-int			call_mandatory(const char *str, int *i, t_out *out,
+int			call_mandatory(const char *str, int *i, int *bytes_written,
 				va_list *args);
 
 //handles

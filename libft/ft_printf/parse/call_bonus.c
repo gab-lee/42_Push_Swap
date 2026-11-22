@@ -14,9 +14,9 @@
 
 static int	get_flags(const char *str, int *i, char **flags, t_handler *h);
 static int	print_formatted(char *flags, char *formatted_str, char conv,
-				t_out *out);
+				int *bytes_written);
 
-int	call_bonus(const char *str, int *i, t_out *out, va_list *args)
+int	call_bonus(const char *str, int *i, int *bytes_written, va_list *args)
 {
 	char		*flags;
 	t_handler	h;
@@ -27,21 +27,21 @@ int	call_bonus(const char *str, int *i, t_out *out, va_list *args)
 	if (ft_strchr(CONVERSIONS, str[*i]))
 	{
 		(*i)--;
-		return (call_mandatory(str, i, out, args));
+		return (call_mandatory(str, i, bytes_written, args));
 	}
 	if (get_flags(str, i, &flags, &h) == -1 || check_valid_flags(flags) == -1)
 	{
-		put_char(str[*i - 1], out);
+		put_char(str[*i - 1], bytes_written);
 		return (0);
 	}
-	return (print_formatted(flags, h(args), str[*i], out));
+	return (print_formatted(flags, h(args), str[*i], bytes_written));
 }
 
 static int	print_formatted(char *flags, char *formatted_str, char conv,
-				t_out *out)
+				int *bytes_written)
 {
 	if (formatted_str && conv == 'c' && !*formatted_str)
-		return (put_null(flags, formatted_str, out));
+		return (put_null(flags, formatted_str, bytes_written));
 	if (call_modifier(&formatted_str, flags, conv) == -1)
 	{
 		free(flags);
@@ -49,7 +49,7 @@ static int	print_formatted(char *flags, char *formatted_str, char conv,
 		return (-1);
 	}
 	put_str(formatted_str, ft_strlen(safe_call(formatted_str)),
-		out);
+		bytes_written);
 	free(formatted_str);
 	return (0);
 }

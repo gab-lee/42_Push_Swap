@@ -12,49 +12,29 @@
 
 #include "ft_printf_bonus.h"
 
-static int	print_fmt(int fd, const char *str, va_list *args)
+int	ft_printf(const char *str, ...)
 {
-	t_out	out;
+	int		bytes_written;
 	int		res;
 	int		i;
+	va_list	args;
 
 	i = -1;
 	res = 0;
-	out.fd = fd;
-	out.bytes = 0;
+	bytes_written = 0;
+	va_start(args, str);
 	while (++i, str[i] || res == -1)
 	{
 		if (str[i] == '%')
-			res = call_bonus(str, &i, &out, args);
+			res = call_bonus(str, &i, &bytes_written, &args);
 		else
-			put_char(str[i], &out);
+			put_char(str[i], &bytes_written);
 		if (res == -1)
 		{
-			out.bytes = -1;
+			bytes_written = -1;
 			break ;
 		}
 	}
-	return (out.bytes);
-}
-
-int	ft_printf(const char *str, ...)
-{
-	va_list	args;
-	int		res;
-
-	va_start(args, str);
-	res = print_fmt(1, str, &args);
 	va_end(args);
-	return (res);
-}
-
-int	ft_dprintf(int fd, const char *str, ...)
-{
-	va_list	args;
-	int		res;
-
-	va_start(args, str);
-	res = print_fmt(fd, str, &args);
-	va_end(args);
-	return (res);
+	return (bytes_written);
 }

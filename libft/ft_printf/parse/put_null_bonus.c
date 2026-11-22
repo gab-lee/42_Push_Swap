@@ -12,7 +12,7 @@
 
 #include "ft_printf_bonus.h"
 
-int	put_null(char *flags, char *str, t_out *out)
+int	put_null(char *flags, char *str, int *bytes_written)
 {
 	int	width;
 	int	precision;
@@ -24,10 +24,10 @@ int	put_null(char *flags, char *str, t_out *out)
 		width = 0;
 	i = 0;
 	while (!has_flag(flags, '-') && ++i < width)
-		put_char(' ', out);
-	put_char('\0', out);
+		put_char(' ', bytes_written);
+	put_char('\0', bytes_written);
 	while (has_flag(flags, '-') && ++i < width)
-		put_char(' ', out);
+		put_char(' ', bytes_written);
 	free(flags);
 	free(str);
 	return (0);

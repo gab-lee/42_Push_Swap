@@ -22,8 +22,8 @@
 //types
 
 //calls
-int		call_bonus(const char *str, int *i, t_out *out, va_list *args);
-int		put_null(char *flags, char *str, t_out *out);
+int		call_bonus(const char *str, int *i, int *bytes_written, va_list *args);
+int		put_null(char *flags, char *str, int *bytes_written);
 
 //flags
 int		has_flag(char *flags, char c);

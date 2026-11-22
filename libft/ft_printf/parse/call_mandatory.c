@@ -12,7 +12,7 @@
 
 #include "ft_printf.h"
 
-int	call_mandatory(const char *str, int *i, t_out *out, va_list *args)
+int	call_mandatory(const char *str, int *i, int *bytes_written, va_list *args)
 {
 	char		*formatted_str;
 	t_handler	h;
@@ -21,7 +21,7 @@ int	call_mandatory(const char *str, int *i, t_out *out, va_list *args)
 	(*i)++;
 	if (!ft_strchr(CONVERSIONS, str[*i]))
 	{
-		put_char(str[*i - 1], out);
+		put_char(str[*i - 1], bytes_written);
 		return (0);
 	}
 	h = call_handle(str[(*i)]);
@@ -35,7 +35,7 @@ int	call_mandatory(const char *str, int *i, t_out *out, va_list *args)
 		return (-1);
 	if (len < 0)
 		len = ft_strlen(safe_call(formatted_str));
-	put_str(formatted_str, len, out);
+	put_str(formatted_str, len, bytes_written);
 	free(formatted_str);
 	return (0);
 }

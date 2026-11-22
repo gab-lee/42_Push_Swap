@@ -12,17 +12,17 @@
 
 #include "ft_printf.h"
 
-void	put_char(char c, t_out *out)
+void	put_char(char c, int *bytes_written)
 {
-	write(out->fd, &c, 1);
-	out->bytes++;
+	write(1, &c, 1);
+	(*bytes_written)++;
 }
 
-void	put_str(char *s, int len, t_out *out)
+void	put_str(char *s, int len, int *bytes_written)
 {
 	int	i;
 
 	i = -1;
 	while (++i < len)
-		put_char(s[i], out);
+		put_char(s[i], bytes_written);
 }
