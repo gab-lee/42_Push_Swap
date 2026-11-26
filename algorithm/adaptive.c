@@ -6,7 +6,7 @@
 /*   By: gabrlee <gabrlee@student.42singapore.sg    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 15:37:28 by gabrlee           #+#    #+#             */
-/*   Updated: 2026/11/08 12:21:04 by gabrlee          ###   ########.fr       */
+/*   Updated: 2026/11/26 23:44:11 by jiechang         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,8 @@ int	adaptive(t_stack **stack_a, t_lst_op **lst_op)
 {
 	double	disorder;
 
+	if (ft_lstsize(*stack_a) <= 5)
+		return (call_strategy("--simple", stack_a, lst_op));
 	disorder = compute_disorder(stack_a);
 	if (disorder < 0.2)
 		return (call_strategy("--simple", stack_a, lst_op));
