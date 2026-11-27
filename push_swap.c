@@ -14,6 +14,7 @@
 
 static int	run(t_input *in);
 static void	init_bench(t_bench *bench, t_input *in, t_stack **stack_a);
+static char	*get_complexity(char *strategy, double disorder, int size);
 
 int	main(int argc, char **argv)
 {
@@ -39,6 +40,26 @@ static void	init_bench(t_bench *bench, t_input *in, t_stack **stack_a)
 	bench->strategy = "--adaptive";
 	if (in->strat)
 		bench->strategy = in->strat;
+	bench->complexity = get_complexity(bench->strategy, bench->disorder,
+			in->size);
+}
+
+static char	*get_complexity(char *strategy, double disorder, int size)
+{
+	if (!ft_strncmp(strategy, "--adaptive", 11))
+	{
+		if (size <= 5 || disorder < 0.2)
+			strategy = "--simple";
+		else if (disorder < 0.5)
+			strategy = "--medium";
+		else
+			strategy = "--complex";
+	}
+	if (!ft_strncmp(strategy, "--simple", 9))
+		return ("O(n^2)");
+	if (!ft_strncmp(strategy, "--medium", 9))
+		return ("O(n sqrt(n))");
+	return ("O(n log n)");
 }
 
 static int	run(t_input *in)

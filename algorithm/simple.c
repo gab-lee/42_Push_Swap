@@ -6,7 +6,7 @@
 /*   By: gabrlee <gabrlee@student.42singapore.sg    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 14:10:25 by jiechang          #+#    #+#             */
-/*   Updated: 2026/11/27 21:12:36 by gabrlee          ###   ########.fr       */
+/*   Updated: 2026/11/27 21:13:56 by gabrlee          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,7 @@ int	simple(t_stack **stack_a, t_lst_op **lst_op)
 
 	stack_b_ = NULL;
 	stack_b = &stack_b_;
-	if (!*stack_a || !(*stack_a)->next || compute_disorder(stack_a) == 0)
+	if (chk_sorted(*stack_a))
 		return (0);
 	while (ft_lstsize(*stack_a) > 3)
 	{

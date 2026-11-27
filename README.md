@@ -1,49 +1,76 @@
-*This project has been created as part of the 42 curriculum by <login1>, <login2>.*
+*This project has been created as part of the 42 curriculum by jiechang, gabrlee.*
 
 # 42_Push_swap
 
 ## Description
 
-push_swap sorts a stack of integers using two stacks (`a` and `b`) and a limited
-set of operations (`sa sb ss pa pb ra rb rr rra rrb rrr`), printing the shortest
-sequence of operations it can find, one per line on stdout.
+push_swap sorts a list of integers using two stacks (`a` and `b`) and a limited
+set of operations, and prints the operations it used to stdout, one per line.
 
-The program embeds four strategies and picks one at runtime:
+| Operation            | Effect                                          |
+|----------------------|-------------------------------------------------|
+| `sa`, `sb`, `ss`     | Swap the top two elements of `a`, `b`, or both  |
+| `pa`, `pb`           | Move the top element of one stack onto `a`, `b` |
+| `ra`, `rb`, `rr`     | Rotate up: the top element goes to the bottom   |
+| `rra`, `rrb`, `rrr`  | Rotate down: the bottom element goes to the top |
 
-| Flag         | Strategy                      | Complexity (in operations) |
-|--------------|-------------------------------|----------------------------|
-| `--simple`   | Simple                        | O(n²)                      |
-| `--medium`   | Medium                        | O(n√n)                     |
-| `--complex`  | Complex                       | O(n log n)                 |
-| `--adaptive` | Adaptive (default, see below) | depends on disorder        |
+The program has four strategies:
+
+| Flag         | Strategy                        | Complexity (in operations) |
+|--------------|---------------------------------|----------------------------|
+| `--simple`   | Selection sort                  | O(n²)                      |
+| `--medium`   | Chunk sort                      | O(n√n)                     |
+| `--complex`  | Binary radix sort               | O(n log n)                 |
+| `--adaptive` | Chosen from the input (default) | depends on disorder        |
 
 `--bench` additionally prints to stderr: the disorder (% with two decimals), the
-strategy name and complexity class, the total operation count and the count of
+strategy and its complexity class, the total operation count and the count of
 each operation type.
 
 ## Instructions
 
 ```
 make            # builds push_swap
+make bonus      # builds checker
 make clean      # removes object files
-make fclean     # removes objects and binary
+make fclean     # removes objects, libraries and binaries
 make re         # fclean + all
 
 ./push_swap [--simple|--medium|--complex|--adaptive] [--bench] <integers...>
+./checker <integers...>      # reads operations from stdin
 ```
 
 Examples:
 
 ```
 ./push_swap 2 1 3 6 5 8
-./push_swap --complex 4 67 3 87 23 | ./checker_linux 4 67 3 87 23
+./push_swap --complex 4 67 3 87 23 | ./checker 4 67 3 87 23
 ./push_swap --bench $(shuf -i 0-9999 -n 500) 2> bench.txt >/dev/null
 ```
 
-No arguments prints nothing. Invalid input (non-integers, out of `int` range,
-duplicates) prints `Error` followed by a newline on stderr.
+`checker` applies the operations to the list and prints `OK` if `a` ends up
+sorted and `b` empty, otherwise `KO`.
 
-Target benchmarks: 100 numbers < 700 ops (excellent), 500 numbers < 5500 ops (excellent).
+> [!WARNING]
+> **What leads to an error.** Both programs print `Error` followed by a newline
+> on stderr.
+>
+> | Cause | Example |
+> |-------|---------|
+> | An argument that is not an integer | `abc`, `1.5`, `+`, `""` |
+> | Spaces inside an argument (pass each number separately) | `"1 2 3"`, `" 1"` |
+> | A value outside the `int` range | `2147483648`, `-2147483649` |
+> | Duplicate values, even when written differently | `1 1`, `1 +1`, `0 -0`, `01 1` |
+> | A flag placed after the first number | `1 2 --bench` |
+> | An unknown flag | `--fast 1 2` |
+> | Flags with no numbers | `--bench`, `--simple` |
+>
+> `checker` also reports an error for an unknown instruction (`SA`, `xx`), an
+> empty line, or extra spaces around an instruction (`sa `).
+>
+> These are **not** errors: running with no arguments prints nothing; an
+> already sorted list prints no operations; if several strategy flags are given,
+> the last one is used.
 
 ## File structure
 
@@ -52,184 +79,226 @@ Target benchmarks: 100 numbers < 700 ops (excellent), 500 numbers < 5500 ops (ex
 ├── Makefile
 ├── README.md
 ├── push_swap.h                  # types, prototypes
-├── push_swap.c                  # main: argument parsing, strategy selection
+├── push_swap.c                  # main: parses input, runs a strategy
 ├── algorithm/
-│   ├── simple.c                 # O(n²) strategy
-│   ├── medium.c                 # O(n√n) strategy
-│   ├── complex.c                # O(n log n) strategy
 │   ├── adaptive.c               # picks a strategy from the disorder
-│   └── disorder_metric.c        # disorder computation
-├── Ops/
-│   ├── call_op.c         # dispatches an operation by name
+│   ├── benchmark.c              # --bench report
+│   ├── complex.c                # binary radix sort
+│   ├── complex_helper.c         # ranking, replay of operations on stack a
+│   ├── disorder_metric.c        # disorder computation
+│   ├── medium.c                 # chunk sort
+│   └── simple.c                 # selection sort
+├── operations/
+│   ├── call_op.c                # records and runs an operation by name
 │   ├── push.c                   # pa, pb
-│   ├── swap.c                   # sa, sb, ss
+│   ├── r_rotate.c               # rra, rrb, rrr
 │   ├── rotate.c                 # ra, rb, rr
-│   └── r_rotate.c               # rra, rrb, rrr
+│   └── swap.c                   # sa, sb, ss
 ├── utility/
-│   ├── check_valid_lst.c        # input validation
-│   ├── check_valid_strategy.c   # strategy flag validation
-│   ├── create_stack.c           # builds stack a from validated input
-│   ├── clear_stack.c            # frees a stack
-│   ├── clear_lst_op.c           # frees the operation list
-│   └── handle_error.c           # prints the error message
-└── libft/
-    └── ft_lst*.c                # linked-list helpers (t_list)
+│   ├── call_strategy.c          # runs the strategy named by a flag
+│   ├── check_valid_lst.c        # rejects duplicates
+│   ├── check_valid_strategy.c   # placeholder, no functions
+│   ├── create_stack.c           # builds stack a
+│   ├── del.c                    # no-op delete for ft_lstclear
+│   ├── handle_error.c           # prints the error message
+│   ├── parse_input.c            # reads flags and integers
+│   └── print_ops.c              # prints the operation list
+├── bonus/
+│   ├── checker_bonus.c          # checker program
+│   └── checker_bonus.h
+├── ft_dprintf/                  # builds ft_dprintf.a
+│   ├── Makefile
+│   ├── ft_dprintf.c
+│   ├── ft_dprintf.h
+│   ├── handles/
+│   │   ├── handle_nbr.c         # %d, %i, %f, %%
+│   │   └── handle_s.c           # %s
+│   └── utility/
+│       ├── put_and_count.c      # writes to the file descriptor
+│       └── safe_call.c          # replaces NULL with an empty string
+├── get_next_line/               # builds get_next_line.a (used by checker)
+│   ├── Makefile
+│   ├── get_next_line.c
+│   ├── get_next_line.h
+│   └── get_next_line_utils.c
+└── libft/                       # builds libft.a
+    ├── Makefile
+    ├── libft.h
+    └── ft_*.c
 ```
 
 ## Data structures
 
-| Type         | Fields                                  | Purpose                                      |
-|--------------|-----------------------------------------|----------------------------------------------|
-| `t_stack`    | `void *content`, `t_stack *next`        | One node of stack `a` or `b`                 |
-| `t_lst_op`   | `void *op`, `t_lst_op *next`            | One recorded operation (name, e.g. `"ra"`)   |
+| Type       | Fields                                         | Purpose |
+|------------|------------------------------------------------|---------|
+| `t_stack`  | `content`, `next` (alias of `t_list`)          | One element of stack `a` or `b`; the integer is stored in `content` |
+| `t_lst_op` | `content`, `next` (alias of `t_list`)          | One recorded operation, such as `"ra"` |
+| `t_input`  | `lst`, `size`, `strat`, `bench`                | Parsed command line |
+| `t_bench`  | `disorder`, `strategy`, `complexity`, counters | Values shown by `--bench` |
+
+## Algorithms
+
+All strategies follow the same prototype:
+
+```c
+int	strategy(t_stack **stack_a, t_lst_op **lst_op);
+```
+
+Each one sorts the stack, appends the operations it applies to `lst_op`, and
+returns `0` on success or `-1` on failure.
+
+| Function   | File         | Type of sort        | Variant | Operations |
+|------------|--------------|---------------------|---------|------------|
+| `simple`   | `simple.c`   | Selection sort      | Extracts the minimum, rotating in the shorter direction; sorts the last three directly | O(n²) |
+| `medium`   | `medium.c`   | Chunk (bucket) sort | Sliding window of ranks, about 1.5√n wide | O(n√n) |
+| `complex`  | `complex.c`  | Radix sort          | Binary, least significant bit first, on ranks | O(n log n) |
+| `adaptive` | `adaptive.c` | Hybrid              | Chooses one of the three above from the input size and disorder | depends on choice |
+
+### Simple: selection sort
+
+1. While `a` holds more than three elements, find the smallest, bring it to the
+   top with `ra` or `rra` (whichever is shorter), and push it to `b`.
+2. Sort the remaining elements with at most two operations.
+3. Push everything back with `pa`. The largest of the pushed values is on top of
+   `b`, so `a` ends up in order.
+
+There are up to n passes, each costing up to about n/2 rotations, which gives
+O(n²) operations. It is short and suits small or nearly sorted lists.
+
+### Medium: chunk sort
+
+The rank of a value is the number of values smaller than it. The window width is
+`⌊√n⌋ * 3 / 2`.
+
+1. **Push to `b`.** Look at the top of `a`, with `pushed` elements already moved:
+   - if its rank is above `pushed + width`, rotate `a` (`ra`);
+   - otherwise push it (`pb`), and if its rank is below `pushed`, also send it to
+     the bottom of `b` (`rb`).
+
+   This leaves `b` roughly ordered, with larger values near its two ends.
+2. **Push back.** Repeatedly rotate the largest value in `b` to the top, in the
+   shorter direction, and push it to `a`.
+
+The window keeps each value close to where it will be needed, which limits the
+rotations to the order of √n per element and gives O(n√n) operations.
+
+### Complex: binary radix sort with ranking
+
+A radix sort orders numbers one digit at a time instead of comparing them with
+each other. Here the digits are bits, starting with the least significant one.
+
+**Ranking.** Each value is first replaced by its rank, from `0` to `n - 1`. This
+handles negative numbers, keeps the order of the values, and limits the number of
+bits to about log₂ n. The sort runs on this ranked copy of the stack.
+
+**One pass per bit.** For each of the n elements, taken from the top of `a`:
+
+- if the current bit is `0`, push it to `b` (`pb`);
+- if the current bit is `1`, keep it in `a` (`ra`).
+
+Then push everything back with `pa`. All elements with a `0` bit now come before
+those with a `1` bit. Within each group, elements keep the order set by the
+earlier passes, so after the last bit the whole stack is sorted.
+
+**Example** with `42 -7 15 3` (top of the stack on the left):
+
+| Step        | Stack `a` (ranks) | In binary     | Operations          |
+|-------------|-------------------|---------------|---------------------|
+| Ranked      | `3 0 2 1`         | `11 00 10 01` |                     |
+| After bit 0 | `0 2 3 1`         | `00 10 11 01` | `ra pb pb ra pa pa` |
+| After bit 1 | `0 1 2 3`         | `00 01 10 11` | `pb ra ra pb pa pa` |
+
+Finally, the recorded operations are replayed on the original stack.
+
+**Cost.** There are about log₂ n passes of at most 2n operations each, which
+gives O(n log n) operations. Ranking takes O(n²) comparisons but adds no
+operations.
+
+### Adaptive
+
+| Condition             | Strategy used         | Operations |
+|-----------------------|-----------------------|------------|
+| 5 elements or fewer   | `simple`              | O(n²)      |
+| Disorder = 0          | none (already sorted) | none       |
+| Disorder < 0.2        | `simple`              | O(n²)      |
+| 0.2 ≤ disorder < 0.5  | `medium`              | O(n√n)     |
+| Disorder ≥ 0.5        | `complex`             | O(n log n) |
+
+The size check comes first. Nearly sorted lists go to `simple`, partly sorted
+ones to `medium`, and heavily disordered ones to `complex`, whose number of
+passes does not depend on the starting order.
+
+## Disorder metric
+
+Measured on the initial stack `a`: the number of pairs `(i, j)` with `i < j` and
+`a[i] > a[j]`, divided by the total number of pairs. `0` means sorted and `1`
+means fully reversed. It takes O(n²) comparisons and no operations.
 
 ## Function reference
 
 Return convention: `0` success, `-1` failure, unless stated otherwise.
-Status: **done** = implemented, **stub** = file exists but is empty or
-unfinished, **planned** = used by `push_swap.c` but not yet declared in the
-header.
 
-### `Ops/`
+### Operations
 
 Each operation takes the stack it acts on first and the other stack second, so
-the `b` variants and the double operations are just calls with the arguments
-swapped.
+the `b` variants reuse the same function with the arguments swapped.
 
-| Function | File | Prototype | What it does | Operations | Status |
-|----------|------|-----------|--------------|------------|--------|
-| `swap` | `swap.c` | `int swap(t_stack **stack_a, t_stack **stack_b)` | Swaps the first two nodes of the first stack; does nothing with fewer than two | `sa`, `sb`, `ss` | done |
-| `push` | `push.c` | `int push(t_stack **stack_a, t_stack **stack_b)` | Moves the top of one stack onto the other | `pa`, `pb` | stub |
-| `rotate` | `rotate.c` | `int rotate(t_stack **stack_a, t_stack **stack_b)` | Moves the first node of the first stack to the bottom | `ra`, `rb`, `rr` | stub |
-| `r_rotate` | `r_rotate.c` | `int r_rotate(t_stack **stack_a, t_stack **stack_b)` | Moves the last node of the first stack to the top | `rra`, `rrb`, `rrr` | done |
-| `call_op` | `call_op.c` | `int call_op(char *operation, t_stack **stack_a, t_stack **stack_b)` | Dispatches an operation name (`"pa"`, `"sb"`, `"rrr"`, ...) to the matching function above | all eleven | stub (compares strings with `==`, takes `t_stack` by value, not in header) |
+| Function   | File         | What it does | Operations |
+|------------|--------------|--------------|------------|
+| `swap`     | `swap.c`     | Swaps the first two nodes of the first stack | `sa`, `sb`, `ss` |
+| `push`     | `push.c`     | Moves the top of the second stack onto the first | `pa`, `pb` |
+| `rotate`   | `rotate.c`   | Moves the first node to the bottom | `ra`, `rb`, `rr` |
+| `r_rotate` | `r_rotate.c` | Moves the last node to the top | `rra`, `rrb`, `rrr` |
+| `do_op`    | `call_op.c`  | Runs an operation by name | all except `ss` |
+| `call_op`  | `call_op.c`  | Records an operation, then runs it | used by the strategies |
 
-### `algorithm/`
+The checker handles `ss` by calling `swap` on both stacks.
 
-All strategies share one signature. They sort `stack_a` and append every
-operation they apply to `lst_op`.
+### Other functions
 
-| Function | File | Prototype | What it does | Complexity | Status |
-|----------|------|-----------|--------------|------------|--------|
-| `simple` | `simple.c` | `int simple(t_stack **stack_a, t_lst_op **lst_op)` | Simple strategy | O(n²) | stub |
-| `medium` | `medium.c` | `int medium(t_stack **stack_a, t_lst_op **lst_op)` | Medium strategy | O(n√n) | stub |
-| `complex` | `complex.c` | `int complex(t_stack **stack_a, t_lst_op **lst_op)` | Complex strategy | O(n log n) | stub |
-| `adaptive` | `adaptive.c` | `int adaptive(t_stack **stack_a, t_lst_op **lst_op)` | Measures the disorder, then calls `simple`, `medium` or `complex` | depends on disorder | stub |
-| `compute_disorder` | `disorder_metric.c` | `double compute_disorder(t_stack **stack_a)` | Fraction of out-of-order pairs, from 0.0 (sorted) to 1.0 (reversed) | O(n²) | stub (file empty; not in header) |
+| Function            | File                | What it does |
+|---------------------|---------------------|--------------|
+| `get_lst_and_strat` | `parse_input.c`     | Reads the flags and converts the integers |
+| `check_valid_lst`   | `check_valid_lst.c` | Returns `-1` if there are duplicates |
+| `create_stack`      | `create_stack.c`    | Builds stack `a`; returns `NULL` on failure |
+| `call_strategy`     | `call_strategy.c`   | Runs the strategy named by a flag |
+| `compute_disorder`  | `disorder_metric.c` | Returns the disorder, from 0.0 to 1.0 |
+| `rank_stack`        | `complex_helper.c`  | Returns a copy of the stack holding ranks |
+| `sort_stack_a`      | `complex_helper.c`  | Replays the recorded operations on stack `a` |
+| `benchmark`         | `benchmark.c`       | Prints the `--bench` report |
+| `print_ops`         | `print_ops.c`       | Prints the recorded operations |
+| `handle_error`      | `handle_error.c`    | Writes `Error` to stderr and returns `-1` |
 
-### `utility/`
+## Libraries
 
-| Function | File | Prototype | What it does | Status |
-|----------|------|-----------|--------------|--------|
-| `check_valid_lst` | `check_valid_lst.c` | `int check_valid_lst(int *stack_a)` | Validates the input list: only integers, within `int` range, no duplicates. `0` valid, `-1` invalid | stub |
-| `el_compare` | `el_compare.c` | `int el_compare(t_stack *a, t_stack *b)` | Compares the content of two nodes; positive if `a` is greater | planned (file removed; declared in header) |
-| `handle_error` | `handle_error.c` | `int handle_error(void)` | Writes the error message to stderr and returns `-1` | done |
-| `create_stack` | `create_stack.c` | called from `push_swap.c` | Builds stack `a` from the validated input | planned |
-| `clear_stack` | `clear_stack.c` | called from `push_swap.c` | Frees every node of a stack | planned |
-| `clear_lst_op` | `clear_lst_op.c` | called from `push_swap.c` | Frees the operation list | planned |
-| `call_strategy` | `check_valid_strategy.c` | called from `push_swap.c` | Runs the strategy chosen by the flag, or errors on an unknown flag | planned |
-
-### Entry point
-
-| Function | File | What it does |
-|----------|------|--------------|
-| `main` | `push_swap.c` | Validates the input, builds stack `a`, runs the chosen strategy (default `adaptive`), frees everything and prints the error message on failure |
-
-### `libft/`
-
-Linked-list helpers on `t_list`: `ft_lstnew`, `ft_lstadd_front`,
-`ft_lstadd_back`, `ft_lstlast`, `ft_lstsize`, `ft_lstdelone`, `ft_lstclear`,
-`ft_lstiter`, `ft_lstmap`.
-
-## Disorder metric
-
-Computed once on the initial stack `a`, before any move: the number of pairs
-`(i, j)` with `i < j` and `a[i] > a[j]`, divided by the total number of pairs.
-0 means sorted, 1 means fully reversed. It is O(n²) to compute, which is
-negligible next to the operation count.
-
-## Algorithms
-
-> TODO: fill in once implemented. The subject requires a detailed explanation
-> and justification of each algorithm.
-
-### Simple — O(n²)
-- Technique: _TBD_
-- Why chosen: _TBD_
-
-### Medium — O(n√n)
-- Technique: _TBD_
-- Why chosen: _TBD_
-
-### Complex — O(n log n)
-- Technique: _TBD_
-- Why chosen: _TBD_
-
-### Adaptive
-Selects a strategy from the measured disorder:
-
-| Disorder        | Regime | Required complexity | Method |
-|-----------------|--------|---------------------|--------|
-| < 0.2           | Low    | O(n²)               | _TBD_  |
-| 0.2 ≤ d < 0.5   | Medium | O(n√n)              | _TBD_  |
-| ≥ 0.5           | High   | O(n log n)          | _TBD_  |
-
-- Rationale for thresholds: _TBD_
-- Time/space upper bounds (in Push_swap operations): _TBD_
+- **`libft`**: our C utility library, including the `t_list` helpers.
+- **`ft_dprintf`**: based on the mandatory part of our `ft_printf`. It takes a
+  file descriptor first, `int ft_dprintf(int fd, const char *str, ...)`, and
+  supports `%d`, `%i`, `%s`, `%f` and `%%`. `%f` prints two decimals; the integer
+  part must fit in an `int`, and infinity and NaN are not supported.
+- **`get_next_line`**: reads the checker's instructions line by line.
 
 ## Contributions
 
-| Part                                   | Author |
-|----------------------------------------|--------|
-| Operations: push, rotate               | JR     |
-| Operations: swap, reverse rotate       | Gab    |
-| Disorder metric                        | JR     |
-| Input validation (`check_valid_lst`)   | Gab    |
-| Simple and Medium algorithms           | JR     |
-| Complex algorithm                      | Gab    |
-| Operation list printing                | Gab    |
+| Part                             | Author   |
+|----------------------------------|----------|
+| Operations: push, rotate         | jiechang |
+| Operations: swap, reverse rotate | gabrlee  |
+| Disorder metric                  | jiechang |
+| Input validation                 | gabrlee  |
+| Simple and Medium algorithms     | jiechang |
+| Complex algorithm                | gabrlee  |
+| Operation list printing          | gabrlee  |
 
 Both authors understand and can explain all parts of the code.
 
 ## Resources
 
-- Big-O / algorithmic complexity: https://en.wikipedia.org/wiki/Big_O_notation
-- Sorting algorithms (selection, insertion, radix, quick, merge): _add the references you used_
+- Big-O notation: https://en.wikipedia.org/wiki/Big_O_notation
+- Selection sort: https://en.wikipedia.org/wiki/Selection_sort
+- Bucket sort: https://en.wikipedia.org/wiki/Bucket_sort
+- Radix sort: https://en.wikipedia.org/wiki/Radix_sort
+- Radix sort video: https://www.youtube.com/watch?v=XiuSW_mEn7g
 - 42 push_swap subject (v1.2)
-- Radix Sort Algorithm: https://www.youtube.com/watch?v=XiuSW_mEn7g
 
-**AI usage:** _TBD — state which tasks and which parts of the project AI was used for._
-(So far: fixing includes/indentation in `libft/*.c` and `Ops/call_op.c`.)
-
----
-
-## Working notes (original team notes)
-
-1. Code operations
-int op(stack a, stack b) 
-- push - JR
-- swap - Gab x
-- rotate - Jr
-- reverse - Gab x
-
-1. disorder
-int disorder(stack a) - Jr
-
-1. check_valid  - Gab
-int checker (stack a)
-- check stack a is valid list of integers > 1
-- if number 1 -> 0 (no sorting required)
-- if invalid -> -1
-not integers, integers outside the
-valid range, or duplicate values.
-0 successful
--1 fail
-
-1. algorithims
-int algo (stack a, lst_op)
-0 successful
--1 fail
-
-- simple - Jr
-- Medium - Jr
-- Complex - Gab
+**AI usage:** Claude Code was used to update the Makefiles, reorganise files, fix Norminette errors (tabs vs spaces) and write this README.

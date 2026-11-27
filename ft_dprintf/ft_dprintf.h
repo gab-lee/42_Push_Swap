@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_printf.h                                        :+:      :+:    :+:   */
+/*   ft_dprintf.h                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: gabrlee <gabrlee@student.42singapore.sg    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -10,44 +10,36 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef FT_PRINTF_H
-# define FT_PRINTF_H
+#ifndef FT_DPRINTF_H
+# define FT_DPRINTF_H
 
 # include <stdarg.h>
 # include <unistd.h>
 # include <stdlib.h>
 # include "libft.h"
 
-# define CONVERSIONS "cspdiuxX%"
-# define HEXADECIMAL "0123456789abcdef"
-# define BONUS 0
+# define CONVERSIONS "sdif%"
 
 //types
 typedef char	*(*t_handler)(va_list *args);
 
-int			ft_printf(const char *str, ...);
-void		put_char(char c, int *bytes_written);
-void		put_str(char *s, int len, int *bytes_written);
+typedef struct s_out
+{
+	int	fd;
+	int	count;
+}	t_out;
 
-//calls
-int			call_mandatory(const char *str, int *i, int *bytes_written,
-				va_list *args);
+int			ft_dprintf(int fd, const char *str, ...);
+void		put_char(char c, t_out *out);
+void		put_str(char *s, int len, t_out *out);
 
 //handles
-char		*handle_c(va_list *args);
 char		*handle_s(va_list *args);
-char		*handle_p(va_list *args);
 char		*handle_d_or_i(va_list *args);
-char		*handle_u(va_list *args);
-char		*handle_x(va_list *args);
-char		*handle_upper_x(va_list *args);
+char		*handle_f(va_list *args);
 char		*handle_percent(va_list *args);
-t_handler	call_handle(char c);
 
 //libft_safe (what libft does not cover)
-char		*ft_strcat_char(char *str, char c);
-char		*get_hexadecimal(unsigned long x, int upper);
 char		*safe_call(char *str);
-int			str_shrink(char **str, size_t n);
 
 #endif

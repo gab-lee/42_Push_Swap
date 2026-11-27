@@ -12,10 +12,13 @@
 
 #include "push_swap.h"
 
-static int	solve_complex(t_stack **stack_a, t_lst_op **lst_op, int bit_index);
-static int	mv_zero_atob(t_stack **stack_a, t_stack **stack_b, t_lst_op **lst_op, int bit_index);
-static int	mv_zero_btoa(t_stack **stack_a, t_stack **stack_b, t_lst_op **lst_op);
-static int	get_bit_loop(t_stack **stack_a);
+static int		solve_complex(t_stack **stack_a, t_lst_op **lst_op,
+					int bit_index);
+static int		mv_zero_atob(t_stack **stack_a, t_stack **stack_b,
+					t_lst_op **lst_op, int bit_index);
+static int		mv_zero_btoa(t_stack **stack_a, t_stack **stack_b,
+					t_lst_op **lst_op);
+static int		get_bit_loop(t_stack **stack_a);
 
 int	complex(t_stack **stack_a, t_lst_op **lst_op)
 {
@@ -76,7 +79,8 @@ static int	solve_complex(t_stack **stack_a, t_lst_op **lst_op, int bit_index)
 	return (0);
 }
 
-static int	mv_zero_atob(t_stack **stack_a, t_stack **stack_b, t_lst_op **lst_op, int bit_index)
+static int	mv_zero_atob(t_stack **stack_a, t_stack **stack_b,
+			t_lst_op **lst_op, int bit_index)
 {
 	int				i;
 	int				stack_len;
@@ -97,7 +101,8 @@ static int	mv_zero_atob(t_stack **stack_a, t_stack **stack_b, t_lst_op **lst_op,
 	return (0);
 }
 
-static int	mv_zero_btoa(t_stack **stack_a, t_stack **stack_b, t_lst_op **lst_op)
+static int	mv_zero_btoa(t_stack **stack_a, t_stack **stack_b,
+			t_lst_op **lst_op)
 {
 	int	i;
 	int	stack_len;

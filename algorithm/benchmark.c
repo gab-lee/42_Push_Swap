@@ -19,12 +19,13 @@ static void	count_rotate(char *op, t_bench *bench);
 int	benchmark(t_bench *bench, t_lst_op *lst_op)
 {
 	fill_bench(bench, lst_op);
-	ft_printf("disorder: %d\n", bench->disorder);
-	ft_printf("strategy: %s\n", bench->strategy);
-	ft_printf("total_ops: %d\n", bench->total_ops);
-	ft_printf("sa: %d\tsb: %d\tss: %d\tpa: %d\tpb: %d\n",
+	ft_dprintf(2, "disorder: %f%%\n", bench->disorder * 100);
+	ft_dprintf(2, "strategy: %s / %s\n",
+		bench->strategy, bench->complexity);
+	ft_dprintf(2, "total_ops: %d\n", bench->total_ops);
+	ft_dprintf(2, "sa: %d\tsb: %d\tss: %d\tpa: %d\tpb: %d\n",
 		bench->sa, bench->sb, bench->ss, bench->pa, bench->pb);
-	ft_printf("ra: %d\trb: %d\trr: %d\trra: %d\trrb: %d\trrr: %d\n",
+	ft_dprintf(2, "ra: %d\trb: %d\trr: %d\trra: %d\trrb: %d\trrr: %d\n",
 		bench->ra, bench->rb, bench->rr,
 		bench->rra, bench->rrb, bench->rrr);
 	return (0);
@@ -70,7 +71,3 @@ static void	count_rotate(char *op, t_bench *bench)
 	else if (!ft_strncmp(op, "rrr", 4))
 		bench->rrr++;
 }
-
-
-
-

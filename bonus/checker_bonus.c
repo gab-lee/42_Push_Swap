@@ -39,9 +39,9 @@ int	main(int argc, char **argv)
 	if (res == -1)
 		handle_error();
 	else if (is_sorted(stack_a, stack_b) == 0)
-		ft_printf("OK\n");
+		ft_dprintf(1, "OK\n");
 	else
-		ft_printf("KO\n");
+		ft_dprintf(1, "KO\n");
 	ft_lstclear(&stack_a, del);
 	ft_lstclear(&stack_b, del);
 	return (res == -1);

@@ -16,7 +16,7 @@ void	print_ops(t_lst_op *lst_op)
 {
 	while (lst_op)
 	{
-		ft_printf("%s\n", (char *)lst_op->content);
+		ft_dprintf(1, "%s\n", (char *)lst_op->content);
 		lst_op = lst_op->next;
 	}
 }

@@ -1,7 +1,6 @@
 NAME = libft.a
-PF_DIR = ft_printf
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -I. -I$(PF_DIR)
+CFLAGS = -Wall -Wextra -Werror -I.
 AR = ar rcs
 RM = rm -f
 
@@ -50,37 +49,24 @@ ft_lstiter.c \
 ft_lstmap.c
 
 OBJS = $(SRCS:.c=.o)
-PF_LIB = $(PF_DIR)/libftprintf.a
 
 all: $(NAME)
 
 bonus: $(NAME)
 
-$(NAME): $(OBJS) $(PF_LIB)
+$(NAME): $(OBJS)
 	$(RM) $(NAME)
 	$(AR) $(NAME) $(OBJS)
-	mkdir -p .pf_tmp
-	cd .pf_tmp && ar x ../$(PF_LIB) && $(AR) ../$(NAME) *.o
-	rm -rf .pf_tmp
-
-# always ask ft_printf's own Makefile; the archive only changes (and triggers
-# a relink here) when one of its sources actually changed.
-$(PF_LIB): FORCE
-	@$(MAKE) -C $(PF_DIR)
-
-FORCE:
 
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	$(MAKE) -C $(PF_DIR) clean
 	$(RM) $(OBJS)
 
 fclean: clean
-	$(MAKE) -C $(PF_DIR) fclean
 	$(RM) $(NAME)
 
 re: fclean all
 
-.PHONY: all bonus clean fclean re FORCE
+.PHONY: all bonus clean fclean re

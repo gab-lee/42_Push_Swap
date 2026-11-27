@@ -1,28 +1,28 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   put_and_count.c                                    :+:      :+:    :+:   */
+/*   handle_s.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: gabrlee <gabrlee@student.42singapore.sg    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/20 23:05:36 by gabrlee           #+#    #+#             */
-/*   Updated: 2026/11/04 10:51:53 by gabrlee          ###   ########.fr       */
+/*   Created: 2026/10/20 23:05:49 by gabrlee           #+#    #+#             */
+/*   Updated: 2026/10/27 23:03:17 by gabrlee          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
+#include "ft_dprintf.h"
 
-void	put_char(char c, int *bytes_written)
+char	*handle_s(va_list *args)
 {
-	write(1, &c, 1);
-	(*bytes_written)++;
-}
+	char	*s;
+	char	*formatted_str;
 
-void	put_str(char *s, int len, int *bytes_written)
-{
-	int	i;
-
-	i = -1;
-	while (++i < len)
-		put_char(s[i], bytes_written);
+	formatted_str = NULL;
+	s = va_arg(*args, char *);
+	if (!s)
+		s = "(null)";
+	formatted_str = ft_strjoin(safe_call(""), safe_call(s));
+	if (!formatted_str)
+		return (NULL);
+	return (formatted_str);
 }

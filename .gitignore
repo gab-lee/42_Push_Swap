@@ -1,1 +1,6 @@
 *.o
+.mandatory
+.bonus
+*.a
+push_swap
+checker
