@@ -56,7 +56,7 @@ all: $(NAME)
 $(NAME): $(LIBFT) $(PF_LIB) $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) $(PF_LIB) $(LIBFT) -o $(NAME)
 
-bonus: $(BONUS_NAME)
+bonus: $(NAME) $(BONUS_NAME)
 
 $(BONUS_NAME): $(LIBFT) $(PF_LIB) $(GNL_LIB) $(BONUS_OBJS)
 	$(CC) $(CFLAGS) $(BONUS_OBJS) $(PF_LIB) $(GNL_LIB) $(LIBFT) -o $(BONUS_NAME)

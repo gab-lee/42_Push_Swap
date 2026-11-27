@@ -31,7 +31,7 @@ each operation type.
 
 ```
 make            # builds push_swap
-make bonus      # builds checker
+make bonus      # builds push_swap and checker
 make clean      # removes object files
 make fclean     # removes objects, libraries and binaries
 make re         # fclean + all
@@ -48,8 +48,41 @@ Examples:
 ./push_swap --bench $(shuf -i 0-9999 -n 500) 2> bench.txt >/dev/null
 ```
 
-`checker` applies the operations to the list and prints `OK` if `a` ends up
-sorted and `b` empty, otherwise `KO`.
+### Using the checker
+
+Build both programs with `make bonus`, then give it the same numbers you want to check. It
+reads one operation per line from standard input.
+
+**Check the output of `push_swap`** by piping it in, with the same numbers on
+both sides:
+
+```
+$ ./push_swap 4 67 3 87 23 | ./checker 4 67 3 87 23
+OK
+```
+
+**Type the operations yourself:** run it, enter one operation per line, then
+press `Ctrl+D` on an empty line to get the result.
+
+```
+$ ./checker 3 2 1
+sa
+rra
+OK
+```
+
+**Send a fixed list of operations** with `printf`:
+
+```
+$ printf 'sa\n' | ./checker 3 2 1
+KO
+```
+
+| Output  | Meaning |
+|---------|---------|
+| `OK`    | `a` is sorted and `b` is empty |
+| `KO`    | `a` is not sorted, or `b` still holds elements |
+| `Error` | Invalid numbers or an invalid instruction (see below) |
 
 > [!WARNING]
 > **What leads to an error.** Both programs print `Error` followed by a newline
@@ -268,6 +301,29 @@ The checker handles `ss` by calling `swap` on both stacks.
 | `benchmark`         | `benchmark.c`       | Prints the `--bench` report |
 | `print_ops`         | `print_ops.c`       | Prints the recorded operations |
 | `handle_error`      | `handle_error.c`    | Writes `Error` to stderr and returns `-1` |
+
+## Checker
+
+`checker` (in `bonus/`) verifies that a list of operations really sorts a list
+of numbers. It does not sort anything itself: it applies the operations it is
+given and inspects the result.
+
+1. **Build the stack.** The arguments are parsed and checked in the same way as
+   in `push_swap`, then placed in stack `a`. Stack `b` starts empty. With no
+   arguments, the program exits without output.
+2. **Read with `get_next_line`.** `get_next_line(0)` returns one line from
+   standard input at a time, until it returns `NULL` at the end of the input.
+3. **Validate.** The newline is trimmed, and the line must exactly match one of
+   the eleven operations.
+4. **Apply.** The operation is run on `a` and `b` straight away, using the same
+   functions as `push_swap` (`ss` swaps both stacks). Each line is freed before
+   the next one is read. An operation that cannot apply, such as `pa` with an
+   empty `b`, does nothing.
+5. **Report.** At the end of the input, it prints `OK` if `a` is in ascending
+   order and `b` is empty, otherwise `KO`. At the first invalid line it stops
+   reading and prints `Error` on stderr.
+
+Both stacks are freed before the program exits.
 
 ## Libraries
 
