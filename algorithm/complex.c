@@ -6,7 +6,7 @@
 /*   By: gabrlee <gabrlee@student.42singapore.sg    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 15:36:21 by gabrlee           #+#    #+#             */
-/*   Updated: 2026/11/22 10:10:02 by gabrlee          ###   ########.fr       */
+/*   Updated: 2026/11/27 21:11:58 by gabrlee          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,8 @@ int	complex(t_stack **stack_a, t_lst_op **lst_op)
 	int		bit_len;
 	int		res;
 
+	if (!*stack_a || !(*stack_a)->next || compute_disorder(stack_a) == 0)
+		return (0);
 	ranks = rank_stack(*stack_a);
 	if (!ranks && *stack_a)
 		return (-1);

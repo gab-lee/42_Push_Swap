@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   simple.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jiechang <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: gabrlee <gabrlee@student.42singapore.sg    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 14:10:25 by jiechang          #+#    #+#             */
-/*   Updated: 2026/11/15 00:31:45 by jiechang         ###   ########.fr       */
+/*   Updated: 2026/11/27 21:12:36 by gabrlee          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,7 @@ int	simple(t_stack **stack_a, t_lst_op **lst_op)
 
 	stack_b_ = NULL;
 	stack_b = &stack_b_;
-	if (chk_sorted(*stack_a))
+	if (!*stack_a || !(*stack_a)->next || compute_disorder(stack_a) == 0)
 		return (0);
 	while (ft_lstsize(*stack_a) > 3)
 	{
