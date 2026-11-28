@@ -34,17 +34,6 @@ static int	find_min(t_stack *stack)
 	return (min_idx);
 }
 
-static int	chk_sorted(t_stack *stack)
-{
-	while (stack && stack->next)
-	{
-		if ((int)(long)stack->next->content < (int)(long)stack->content)
-			return (0);
-		stack = stack->next;
-	}
-	return (1);
-}
-
 static void	sort_three(t_stack **stack_a, t_stack **stack_b, t_lst_op **lst_op)
 {
 	int	top;
@@ -83,7 +72,7 @@ int	simple(t_stack **stack_a, t_lst_op **lst_op)
 	t_stack	*stack_b;
 
 	stack_b = NULL;
-	if (chk_sorted(*stack_a))
+	if (compute_disorder(stack_a) == 0)
 		return (0);
 	while (ft_lstsize(*stack_a) > 3)
 		push_min(stack_a, &stack_b, lst_op);
