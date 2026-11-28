@@ -22,7 +22,5 @@ int	push(t_stack **stack_a, t_stack **stack_b)
 	(*stack_b)->next = *stack_a;
 	*stack_a = *stack_b;
 	*stack_b = temp;
-
 	return (0);
 }
-

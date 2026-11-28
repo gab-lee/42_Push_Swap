@@ -62,35 +62,36 @@ static void	sort_three(t_stack **stack_a, t_stack **stack_b, t_lst_op **lst_op)
 		call_op("sa", stack_a, stack_b, lst_op);
 }
 
+static void	push_min(t_stack **stack_a, t_stack **stack_b, t_lst_op **lst_op)
+{
+	int	size;
+	int	min_idx;
+
+	size = ft_lstsize(*stack_a);
+	min_idx = find_min(*stack_a);
+	if (min_idx <= size / 2)
+		while (min_idx-- > 0)
+			call_op("ra", stack_a, stack_b, lst_op);
+	else
+		while (min_idx++ < size)
+			call_op("rra", stack_a, stack_b, lst_op);
+	call_op("pb", stack_a, stack_b, lst_op);
+}
+
 int	simple(t_stack **stack_a, t_lst_op **lst_op)
 {
-	t_stack	*stack_b_;
-	t_stack	**stack_b;
-	int		size;
-	int		min_idx;
+	t_stack	*stack_b;
 
-	stack_b_ = NULL;
-	stack_b = &stack_b_;
+	stack_b = NULL;
 	if (chk_sorted(*stack_a))
 		return (0);
 	while (ft_lstsize(*stack_a) > 3)
-	{
-		size = ft_lstsize(*stack_a);
-		min_idx = find_min(*stack_a);
-		while (min_idx > 0 && min_idx < size)
-		{
-			if (min_idx <= size / 2 && min_idx--)
-				call_op("ra", stack_a, stack_b, lst_op);
-			else if (min_idx++)
-				call_op("rra", stack_a, stack_b, lst_op);
-		}
-		call_op("pb", stack_a, stack_b, lst_op);
-	}
+		push_min(stack_a, &stack_b, lst_op);
 	if (ft_lstsize(*stack_a) == 3)
-		sort_three(stack_a, stack_b, lst_op);
+		sort_three(stack_a, &stack_b, lst_op);
 	else
-		call_op("sa", stack_a, stack_b, lst_op);
-	while (*stack_b)
-		call_op("pa", stack_a, stack_b, lst_op);
+		call_op("sa", stack_a, &stack_b, lst_op);
+	while (stack_b)
+		call_op("pa", stack_a, &stack_b, lst_op);
 	return (0);
 }

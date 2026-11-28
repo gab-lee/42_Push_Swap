@@ -20,8 +20,10 @@ int	benchmark(t_bench *bench, t_lst_op *lst_op)
 {
 	fill_bench(bench, lst_op);
 	ft_dprintf(2, "[bench] disorder: %f%%\n", bench->disorder * 100);
-	ft_dprintf(2, "[bench] strategy: %s / %s\n",
-		bench->strategy + 2, bench->complexity);
+	ft_dprintf(2, "[bench] strategy: ");
+	ft_putchar_fd(ft_toupper(bench->strategy[2]), 2);
+	ft_dprintf(2, "%s / %s\n",
+		bench->strategy + 3, bench->complexity);
 	ft_dprintf(2, "[bench] total_ops: %d\n", bench->total_ops);
 	ft_dprintf(2, "[bench] sa: %d\tsb: %d\tss: %d\tpa: %d\tpb: %d\n",
 		bench->sa, bench->sb, bench->ss, bench->pa, bench->pb);

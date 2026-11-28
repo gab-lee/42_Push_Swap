@@ -25,4 +25,3 @@ int	rotate(t_stack **stack_a, t_stack **stack_b)
 	*stack_a = temp;
 	return (0);
 }
-
