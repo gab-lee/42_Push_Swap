@@ -48,7 +48,7 @@ static char	*get_complexity(char *strategy, double disorder, int size)
 {
 	if (!ft_strncmp(strategy, "--adaptive", 11))
 	{
-		if (size <= 5 || disorder < 0.2)
+		if (size <= 10 || disorder < 0.2)
 			strategy = "--simple";
 		else if (disorder < 0.5)
 			strategy = "--medium";

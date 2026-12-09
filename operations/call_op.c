@@ -23,25 +23,25 @@ int	call_op(char *op, t_stack **stack_a, t_stack **stack_b, t_lst_op **lst_op)
 
 int	do_op(char *op, t_stack **stack_a, t_stack **stack_b)
 {
-	if (!ft_strncmp(op, "rra", 3))
+	if (!ft_strncmp(op, "rra", 4))
 		return (r_rotate(stack_a, stack_b));
-	if (!ft_strncmp(op, "rrb", 3))
+	if (!ft_strncmp(op, "rrb", 4))
 		return (r_rotate(stack_b, stack_a));
-	if (!ft_strncmp(op, "rrr", 3))
+	if (!ft_strncmp(op, "rrr", 4))
 		return (r_rotate(stack_a, stack_b) | r_rotate(stack_b, stack_a));
-	if (!ft_strncmp(op, "pa", 2))
+	if (!ft_strncmp(op, "pa", 3))
 		return (push(stack_a, stack_b));
-	if (!ft_strncmp(op, "pb", 2))
+	if (!ft_strncmp(op, "pb", 3))
 		return (push(stack_b, stack_a));
-	if (!ft_strncmp(op, "sa", 2))
+	if (!ft_strncmp(op, "sa", 3))
 		return (swap(stack_a, stack_b));
-	if (!ft_strncmp(op, "sb", 2))
+	if (!ft_strncmp(op, "sb", 3))
 		return (swap(stack_b, stack_a));
-	if (!ft_strncmp(op, "ra", 2))
+	if (!ft_strncmp(op, "ra", 3))
 		return (rotate(stack_a, stack_b));
-	if (!ft_strncmp(op, "rb", 2))
+	if (!ft_strncmp(op, "rb", 3))
 		return (rotate(stack_b, stack_a));
-	if (!ft_strncmp(op, "rr", 2))
+	if (!ft_strncmp(op, "rr", 3))
 		return (rotate(stack_a, stack_b) | rotate(stack_b, stack_a));
 	return (-1);
 }

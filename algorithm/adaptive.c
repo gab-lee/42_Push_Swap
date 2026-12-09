@@ -16,7 +16,7 @@ int	adaptive(t_stack **stack_a, t_lst_op **lst_op)
 {
 	double	disorder;
 
-	if (ft_lstsize(*stack_a) <= 5)
+	if (ft_lstsize(*stack_a) <= 10)
 		return (call_strategy("--simple", stack_a, lst_op));
 	disorder = compute_disorder(stack_a);
 	if (disorder == 0)

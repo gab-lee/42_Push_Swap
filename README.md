@@ -130,7 +130,6 @@ KO
 ├── utility/
 │   ├── call_strategy.c          # runs the strategy named by a flag
 │   ├── check_valid_lst.c        # rejects duplicates
-│   ├── check_valid_strategy.c   # placeholder, no functions
 │   ├── create_stack.c           # builds stack a
 │   ├── del.c                    # no-op delete for ft_lstclear
 │   ├── handle_error.c           # prints the error message
@@ -251,7 +250,7 @@ operations.
 
 | Condition             | Strategy used         | Operations |
 |-----------------------|-----------------------|------------|
-| 5 elements or fewer   | `simple`              | O(n²)      |
+| 10 elements or fewer  | `simple`              | O(n²)      |
 | Disorder = 0          | none (already sorted) | none       |
 | Disorder < 0.2        | `simple`              | O(n²)      |
 | 0.2 ≤ disorder < 0.5  | `medium`              | O(n√n)     |
@@ -260,6 +259,55 @@ operations.
 The size check comes first. Nearly sorted lists go to `simple`, partly sorted
 ones to `medium`, and heavily disordered ones to `complex`, whose number of
 passes does not depend on the starting order.
+
+**Space complexity.** All strategies keep the n values in stack `a` and stack
+`b` combined, so the stacks always use O(n) memory. The operations only relink
+nodes and never copy values. The extra memory comes from two sources. The first
+is the recorded operation list, which stores one node per operation, so it grows
+with the operation count: O(n²) for `simple`, O(n√n) for `medium` and
+O(n log n) for `complex`. The second is `complex`, which also builds a ranked
+copy of stack `a` (O(n)). The disorder metric and the selection of the strategy
+use O(1) extra space. The operation list therefore dominates, and the space
+bound of each regime equals its time bound: O(n²), O(n√n) and O(n log n) for
+disorder below 0.2, from 0.2 to 0.5, and 0.5 or above.
+
+### Thresholds
+
+The adaptive strategy uses three thresholds.
+
+| Threshold            | Value | Origin |
+|----------------------|-------|--------|
+| Low / medium disorder | 0.2   | Fixed by the subject |
+| Medium / high disorder | 0.5  | Fixed by the subject |
+| Small input size     | 10 elements | Our choice |
+
+**Disorder thresholds (0.2 and 0.5).** The subject sets these values and the
+complexity class required in each regime, so they are not tunable. Below 0.2 the
+list is close to sorted and `simple` is used. From 0.2 up to 0.5 the list is
+partly sorted and `medium` is used. From 0.5 up, the list is heavily disordered
+and `complex` is used, because its operation count does not depend on the
+starting order.
+
+**Size threshold (10 elements).** The size check comes before the disorder check.
+Radix sort always makes one pass per bit of the largest rank, and each pass
+touches every element, so on a few elements its fixed cost is larger than the
+cost of selection sort. We measured the average number of operations on 200
+random lists per size:
+
+| Elements | `simple` | `medium` | `complex` |
+|----------|----------|----------|-----------|
+| 6        | 10.8     | 16.9     | 29.0      |
+| 8        | 18.5     | 24.2     | 36.0      |
+| 10       | 27.1     | 31.8     | 65.0      |
+| 11       | 31.5     | 35.3     | 71.0      |
+| 12       | 37.0     | 39.6     | 76.0      |
+
+`simple` is the cheapest strategy at every size in this range, so lists of 10
+elements or fewer always use it, whatever their disorder. We stopped at 10 as a
+round limit for lists small enough that the choice of strategy does not matter
+for the operation count. `simple` is still cheapest at 11 and 12, so this limit is
+conservative. The `--simple`, `--medium` and `--complex` flags still force their
+own strategy at any size.
 
 ## Disorder metric
 
@@ -355,6 +403,5 @@ Both authors understand and can explain all parts of the code.
 - Bucket sort: https://en.wikipedia.org/wiki/Bucket_sort
 - Radix sort: https://en.wikipedia.org/wiki/Radix_sort
 - Radix sort video: https://www.youtube.com/watch?v=XiuSW_mEn7g
-- 42 push_swap subject (v1.2)
 
-**AI usage:** Claude Code was used to update the Makefiles, reorganise files, fix Norminette errors (tabs vs spaces) and write this README.
+**AI usage:** Claude Code was used to update the Makefiles, reorganise files, fix Norminette errors (tabs vs spaces) and write this README. Claude Code also reviewed the code for correctness. It did not write the source code.

@@ -29,7 +29,6 @@ SRCS		= push_swap.c \
 			  algorithm/simple.c \
 			  utility/call_strategy.c \
 			  utility/check_valid_lst.c \
-			  utility/check_valid_strategy.c \
 			  utility/create_stack.c \
 			  utility/del.c \
 			  utility/handle_error.c \
