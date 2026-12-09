@@ -260,6 +260,17 @@ The size check comes first. Nearly sorted lists go to `simple`, partly sorted
 ones to `medium`, and heavily disordered ones to `complex`, whose number of
 passes does not depend on the starting order.
 
+**Space complexity.** All strategies keep the n values in stack `a` and stack
+`b` combined, so the stacks always use O(n) memory. The operations only relink
+nodes and never copy values. The extra memory comes from two sources. The first
+is the recorded operation list, which stores one node per operation, so it grows
+with the operation count: O(n²) for `simple`, O(n√n) for `medium` and
+O(n log n) for `complex`. The second is `complex`, which also builds a ranked
+copy of stack `a` (O(n)). The disorder metric and the selection of the strategy
+use O(1) extra space. The operation list therefore dominates, and the space
+bound of each regime equals its time bound: O(n²), O(n√n) and O(n log n) for
+disorder below 0.2, from 0.2 to 0.5, and 0.5 or above.
+
 ## Disorder metric
 
 Measured on the initial stack `a`: the number of pairs `(i, j)` with `i < j` and
