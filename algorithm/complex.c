@@ -37,7 +37,8 @@ int	complex(t_stack **stack_a, t_lst_op **lst_op)
 	bit_len = get_bit_loop(&ranks);
 	while (res != -1 && ++i < bit_len)
 		res = solve_complex(&ranks, lst_op, i);
-	sort_stack_a(stack_a, lst_op);
+	if (res != -1)
+		res = sort_stack_a(stack_a, lst_op);
 	ft_lstclear(&ranks, del);
 	return (res);
 }
