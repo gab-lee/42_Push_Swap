@@ -15,6 +15,7 @@
 static int	is_strat(char *s);
 static int	parse_int(char *s, int *out);
 static int	fill_lst(char **argv, t_input *in);
+static int	add_tokens(char *arg, t_input *in);
 
 int	get_lst_and_strat(char **argv, t_input *in)
 {
@@ -33,27 +34,51 @@ int	get_lst_and_strat(char **argv, t_input *in)
 	return (-1);
 }
 
+static int	add_tokens(char *arg, t_input *in)
+{
+	char	**tokens;
+	int		i;
+	int		val;
+
+	tokens = ft_split(arg, ' ');
+	if (!tokens)
+		return (-1);
+	if (!tokens[0])
+		return (free_split(tokens), -1);
+	i = -1;
+	while (tokens[++i])
+	{
+		if (parse_int(tokens[i], &val) == -1)
+			return (free_split(tokens), -1);
+		in->lst[in->size++] = val;
+	}
+	free_split(tokens);
+	return (0);
+}
+
 static int	fill_lst(char **argv, t_input *in)
 {
 	int	i;
-	int	val;
+	int	cap;
 
+	cap = 1;
+	i = -1;
+	while (argv[++i])
+		cap += (ft_strlen(argv[i]) + 1) / 2;
 	in->size = 0;
-	while (argv[in->size])
-		in->size++;
-	in->lst = malloc(sizeof(int) * in->size);
+	in->lst = malloc(sizeof(int) * cap);
 	if (!in->lst)
 		return (-1);
 	i = -1;
 	while (argv[++i])
 	{
-		if (parse_int(argv[i], &val) == -1)
+		if (add_tokens(argv[i], in) == -1)
 		{
 			free(in->lst);
 			in->lst = NULL;
+			in->size = 0;
 			return (-1);
 		}
-		in->lst[i] = val;
 	}
 	return (0);
 }
