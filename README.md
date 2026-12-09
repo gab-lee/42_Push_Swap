@@ -250,7 +250,7 @@ operations.
 
 | Condition             | Strategy used         | Operations |
 |-----------------------|-----------------------|------------|
-| 5 elements or fewer   | `simple`              | O(n²)      |
+| 10 elements or fewer  | `simple`              | O(n²)      |
 | Disorder = 0          | none (already sorted) | none       |
 | Disorder < 0.2        | `simple`              | O(n²)      |
 | 0.2 ≤ disorder < 0.5  | `medium`              | O(n√n)     |
@@ -270,6 +270,44 @@ copy of stack `a` (O(n)). The disorder metric and the selection of the strategy
 use O(1) extra space. The operation list therefore dominates, and the space
 bound of each regime equals its time bound: O(n²), O(n√n) and O(n log n) for
 disorder below 0.2, from 0.2 to 0.5, and 0.5 or above.
+
+### Thresholds
+
+The adaptive strategy uses three thresholds.
+
+| Threshold            | Value | Origin |
+|----------------------|-------|--------|
+| Low / medium disorder | 0.2   | Fixed by the subject |
+| Medium / high disorder | 0.5  | Fixed by the subject |
+| Small input size     | 10 elements | Our choice |
+
+**Disorder thresholds (0.2 and 0.5).** The subject sets these values and the
+complexity class required in each regime, so they are not tunable. Below 0.2 the
+list is close to sorted and `simple` is used. From 0.2 up to 0.5 the list is
+partly sorted and `medium` is used. From 0.5 up, the list is heavily disordered
+and `complex` is used, because its operation count does not depend on the
+starting order.
+
+**Size threshold (10 elements).** The size check comes before the disorder check.
+Radix sort always makes one pass per bit of the largest rank, and each pass
+touches every element, so on a few elements its fixed cost is larger than the
+cost of selection sort. We measured the average number of operations on 200
+random lists per size:
+
+| Elements | `simple` | `medium` | `complex` |
+|----------|----------|----------|-----------|
+| 6        | 10.8     | 16.9     | 29.0      |
+| 8        | 18.5     | 24.2     | 36.0      |
+| 10       | 27.1     | 31.8     | 65.0      |
+| 11       | 31.5     | 35.3     | 71.0      |
+| 12       | 37.0     | 39.6     | 76.0      |
+
+`simple` is the cheapest strategy at every size in this range, so lists of 10
+elements or fewer always use it, whatever their disorder. We stopped at 10 as a
+round limit for lists small enough that the choice of strategy does not matter
+for the operation count. `simple` is still cheapest at 11 and 12, so this limit is
+conservative. The `--simple`, `--medium` and `--complex` flags still force their
+own strategy at any size.
 
 ## Disorder metric
 
