@@ -14,8 +14,8 @@
 
 double	compute_disorder(t_stack **stack_a)
 {
-	t_stack	*i;	
-	t_stack	*j;	
+	t_stack	*i;
+	t_stack	*j;
 	long	disorder;
 	long	pairs;
 
