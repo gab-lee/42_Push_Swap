@@ -356,4 +356,4 @@ Both authors understand and can explain all parts of the code.
 - Radix sort video: https://www.youtube.com/watch?v=XiuSW_mEn7g
 - 42 push_swap subject (v1.2)
 
-**AI usage:** Claude Code was used to update the Makefiles, reorganise files, fix Norminette errors (tabs vs spaces) and write this README.
+**AI usage:** Claude Code was used to update the Makefiles, reorganise files, fix Norminette errors (tabs vs spaces) and write this README. Claude Code also reviewed the code for correctness. It did not write the source code.
