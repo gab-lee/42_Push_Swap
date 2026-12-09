@@ -130,7 +130,6 @@ KO
 ├── utility/
 │   ├── call_strategy.c          # runs the strategy named by a flag
 │   ├── check_valid_lst.c        # rejects duplicates
-│   ├── check_valid_strategy.c   # placeholder, no functions
 │   ├── create_stack.c           # builds stack a
 │   ├── del.c                    # no-op delete for ft_lstclear
 │   ├── handle_error.c           # prints the error message
