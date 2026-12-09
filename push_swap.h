@@ -76,6 +76,5 @@ int		benchmark(t_bench *bench, t_lst_op *lst_op);
 double	compute_disorder(t_stack **stack_a);
 void	print_ops(t_lst_op *lst_op);
 void	del(void *content);
-void	free_split(char **tokens);
 
 #endif

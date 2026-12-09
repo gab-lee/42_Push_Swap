@@ -90,8 +90,8 @@ KO
 >
 > | Cause | Example |
 > |-------|---------|
-> | An argument that is not an integer | `abc`, `1.5`, `+` |
-> | An argument with no number in it | `""`, `" "` |
+> | An argument that is not an integer | `abc`, `1.5`, `+`, `""` |
+> | Spaces inside an argument (pass each number separately) | `"1 2 3"`, `" 1"` |
 > | A value outside the `int` range | `2147483648`, `-2147483649` |
 > | Duplicate values, even when written differently | `1 1`, `1 +1`, `0 -0`, `01 1` |
 > | A flag placed after the first number | `1 2 --bench` |
@@ -101,9 +101,7 @@ KO
 > `checker` also reports an error for an unknown instruction (`SA`, `xx`), an
 > empty line, or extra spaces around an instruction (`sa `).
 >
-> These are **not** errors: an argument holding several numbers separated by
-> spaces (`"3 2 1"`, `"3 2" 1`, `" 3"`), which is read as separate numbers;
-> running with no arguments prints nothing; an
+> These are **not** errors: running with no arguments prints nothing; an
 > already sorted list prints no operations; if several strategy flags are given,
 > the last one is used.
 
@@ -341,8 +339,7 @@ The checker handles `ss` by calling `swap` on both stacks.
 
 | Function            | File                | What it does |
 |---------------------|---------------------|--------------|
-| `get_lst_and_strat` | `parse_input.c`     | Reads the flags, splits each argument on spaces and converts the integers |
-| `free_split`        | `del.c`             | Frees the array returned by `ft_split` |
+| `get_lst_and_strat` | `parse_input.c`     | Reads the flags and converts the integers |
 | `check_valid_lst`   | `check_valid_lst.c` | Returns `-1` if there are duplicates |
 | `create_stack`      | `create_stack.c`    | Builds stack `a`; returns `NULL` on failure |
 | `call_strategy`     | `call_strategy.c`   | Runs the strategy named by a flag |
