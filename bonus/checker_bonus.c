@@ -12,7 +12,7 @@
 
 #include "checker_bonus.h"
 
-static int	is_sorted(t_stack *stack_a, t_stack *stack_b);
+static void	print_result(t_stack *stack_a, t_stack *stack_b);
 static int	run_checker(t_stack **stack_a, t_stack **stack_b);
 static int	apply_op(char *op, t_stack **stack_a, t_stack **stack_b);
 static int	is_valid_op(char *op);
@@ -38,10 +38,8 @@ int	main(int argc, char **argv)
 	res = run_checker(&stack_a, &stack_b);
 	if (res == -1)
 		handle_error();
-	else if (is_sorted(stack_a, stack_b) == 0)
-		ft_dprintf(1, "OK\n");
 	else
-		ft_dprintf(1, "KO\n");
+		print_result(stack_a, stack_b);
 	ft_lstclear(&stack_a, del);
 	ft_lstclear(&stack_b, del);
 	return (res == -1);
@@ -76,17 +74,21 @@ static int	apply_op(char *op, t_stack **stack_a, t_stack **stack_b)
 	return (do_op(op, stack_a, stack_b));
 }
 
-static int	is_sorted(t_stack *stack_a, t_stack *stack_b)
+static void	print_result(t_stack *stack_a, t_stack *stack_b)
 {
-	if (stack_b)
-		return (-1);
-	while (stack_a && stack_a->next)
+	int	sorted;
+
+	sorted = (stack_b == NULL);
+	while (sorted && stack_a && stack_a->next)
 	{
 		if ((int)(long)stack_a->content > (int)(long)stack_a->next->content)
-			return (-1);
+			sorted = 0;
 		stack_a = stack_a->next;
 	}
-	return (0);
+	if (sorted)
+		ft_dprintf(1, "OK\n");
+	else
+		ft_dprintf(1, "KO\n");
 }
 
 static int	is_valid_op(char *op)
