@@ -15,7 +15,7 @@
 static int	is_strat(char *s);
 static int	parse_int(char *s, int *out);
 static int	fill_lst(char **argv, t_input *in);
-static int	add_tokens(char *arg, t_input *in);
+static int	get_nbr(char *arg, t_input *in);
 
 int	get_lst_and_strat(char **argv, t_input *in)
 {
@@ -34,7 +34,7 @@ int	get_lst_and_strat(char **argv, t_input *in)
 	return (-1);
 }
 
-static int	add_tokens(char *arg, t_input *in)
+static int	get_nbr(char *arg, t_input *in)
 {
 	char	**tokens;
 	int		i;
@@ -72,7 +72,7 @@ static int	fill_lst(char **argv, t_input *in)
 	i = -1;
 	while (argv[++i])
 	{
-		if (add_tokens(argv[i], in) == -1)
+		if (get_nbr(argv[i], in) == -1)
 		{
 			free(in->lst);
 			in->lst = NULL;
