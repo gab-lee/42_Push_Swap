@@ -15,7 +15,7 @@
 static int	is_sorted(t_stack *stack_a, t_stack *stack_b);
 static int	run_checker(t_stack **stack_a, t_stack **stack_b);
 static int	apply_op(char *op, t_stack **stack_a, t_stack **stack_b);
-static int	finish(int res, t_stack *stack_a, t_stack *stack_b);
+static int	is_valid_op(char *op);
 
 int	main(int argc, char **argv)
 {
@@ -36,7 +36,15 @@ int	main(int argc, char **argv)
 		return (handle_error());
 	stack_b = NULL;
 	res = run_checker(&stack_a, &stack_b);
-	return (finish(res, stack_a, stack_b));
+	if (res == -1)
+		handle_error();
+	else if (is_sorted(stack_a, stack_b) == 0)
+		ft_dprintf(1, "OK\n");
+	else
+		ft_dprintf(1, "KO\n");
+	ft_lstclear(&stack_a, del);
+	ft_lstclear(&stack_b, del);
+	return (res == -1);
 }
 
 static int	run_checker(t_stack **stack_a, t_stack **stack_b)
@@ -49,7 +57,8 @@ static int	run_checker(t_stack **stack_a, t_stack **stack_b)
 	{
 		op = ft_strtrim(line, "\n");
 		free(line);
-		if (!op || apply_op(op, stack_a, stack_b) == -1)
+		if (!op || is_valid_op(op) == -1
+			|| apply_op(op, stack_a, stack_b) == -1)
 		{
 			free(op);
 			return (-1);
@@ -80,15 +89,15 @@ static int	is_sorted(t_stack *stack_a, t_stack *stack_b)
 	return (0);
 }
 
-static int	finish(int res, t_stack *stack_a, t_stack *stack_b)
+static int	is_valid_op(char *op)
 {
-	if (res == -1)
-		handle_error();
-	else if (is_sorted(stack_a, stack_b) == 0)
-		ft_dprintf(1, "OK\n");
-	else
-		ft_dprintf(1, "KO\n");
-	ft_lstclear(&stack_a, del);
-	ft_lstclear(&stack_b, del);
-	return (res == -1);
+	static char	*ops[11] = {"sa", "sb", "ss", "pa", "pb", "ra", "rb", "rr",
+		"rra", "rrb", "rrr"};
+	int			i;
+
+	i = -1;
+	while (++i < 11)
+		if (!ft_strncmp(op, ops[i], 4))
+			return (0);
+	return (-1);
 }
